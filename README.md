@@ -2,7 +2,7 @@
 
 My portfolio: AI & data science, technology curriculum design, and the projects I've built.
 
-**Live website:** not deployed yet.
+**Live website:** https://sheheryar285.github.io/personal-site/
 
 ## Stack
 
@@ -56,10 +56,11 @@ The case-study page shows these files directly, so editing them updates the site
 make the repository public or deploy `dist/` to Netlify, Vercel or Cloudflare Pages instead
 (build command `npm run build`, output `dist`).
 
-Deep links such as `/projects/nutrinest` work on GitHub Pages because the build copies
-`index.html` to `404.html`.
+Deep links such as `/projects/nutrinest/` work on GitHub Pages: `scripts/spa-routes.mjs` writes an
+`index.html` for every project page (so they return 200, which search engines need) and a `404.html`
+for anything else.
 
 ## Previous version
 
-The first version of this site (plain HTML, Tailwind CSS and daisyUI, no JavaScript) is in the
-git history on `main`, commit `ebc8e5f`.
+The first version of this site (plain HTML, Tailwind CSS and daisyUI, no JavaScript) is kept under the
+git tag `course-version`.
