@@ -1,30 +1,65 @@
-# Sheher Yar: Personal Portfolio
+# Sheher Yar: Portfolio
 
-**Live website:** not deployed yet. I will add the GitHub Pages link here.
+My portfolio: AI & data science, technology curriculum design, and the projects I've built.
 
-My single-page portfolio. It covers my work in AI teaching, curriculum design and AI projects, and it works on phones and desktops.
+**Live website:** not deployed yet.
 
-## Technologies
+## Stack
 
-- HTML
-- Tailwind CSS 4 (browser CDN)
-- daisyUI 5 (CDN) with my own colour theme
-- Google Fonts
+| Part | Technology |
+|---|---|
+| App | React 19, TypeScript, Vite, React Router |
+| 3D hero | Three.js via React Three Fiber (custom point-cloud shader, loaded lazily) |
+| Styling | Tailwind CSS 4, Instrument Serif + Geist |
+| Motion | Motion (Framer Motion), Lenis smooth scrolling; both respect "reduce motion" |
+| Data | Live GitHub REST API (public, cached for 30 minutes per visit) |
 
-There is no custom JavaScript and no build step.
+## Run it
 
-## Run it with Live Server
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # type-checks, then builds to dist/
+npm run preview    # serve the build
+```
 
-1. Open the `personal-site` folder in VS Code.
-2. Install the **Live Server** extension if you don't have it.
-3. Right-click `index.html` and choose **Open with Live Server**.
+## Edit the content
 
-## One daisyUI component I inspected: the button
+Everything you read on the site lives in two files:
 
-I inspected the "View my projects" button, which has the classes `btn btn-primary btn-lg`.
+- `src/data/profile.ts`: experience, education, certifications, skills, links.
+- `src/data/projects.ts`: projects and case studies.
 
-- **Layout:** Its computed display is `flex`. `align-items: center` and `justify-content: center` put the text in the middle, and there is a 6px `gap` for buttons that also have an icon.
-- **Size and spacing:** It has 20px padding on the left and right and none on the top and bottom. Its height is fixed at 48px instead, which comes from the `--size` variable set by `btn-lg`.
-- **Corners:** The 8px border radius comes from my `--radius-field` variable.
-- **Colours:** `btn-primary` sets `--btn-color` to my `--color-primary`, so the background is `#8FA8FF`. The text uses `--color-primary-content`, which is `#0B1220`. If I change my theme, the button changes too.
-- **Hover and focus:** The background gets slightly darker on hover, over 0.2 seconds. When I reach it with Tab, it shows the 3px cyan outline I set for all links.
+Every project has a **status**: `Completed`, `In progress`, `Prototype` or `Concept`.
+Concept means designed but not built, and its case-study page says so.
+
+To add screenshots, put them in `public/projects/<slug>/` and list them in that project's `gallery`.
+To add a credential link, set `credentialUrl` on the certification.
+
+## Smart Classroom firmware
+
+`firmware/smart_classroom/` holds the Arduino sketch (C++) for the Smart Classroom Energy
+Optimization System. It is a reference implementation written from the project report's algorithm;
+pins, sensors (IR, LDR, LM35, I2C LCD, 2-channel relay) and thresholds are listed at the top of the sketch.
+The decision logic is in `classroom_logic.h` and can be tested without a board:
+
+```bash
+./firmware/test/run.sh
+```
+
+The case-study page shows these files directly, so editing them updates the site.
+
+## Deploy (GitHub Pages)
+
+`.github/workflows/deploy.yml` builds and deploys on every push to `main`. Turn it on in
+**Settings → Pages → Source: GitHub Actions**. GitHub Pages on a private repository needs a paid plan;
+make the repository public or deploy `dist/` to Netlify, Vercel or Cloudflare Pages instead
+(build command `npm run build`, output `dist`).
+
+Deep links such as `/projects/nutrinest` work on GitHub Pages because the build copies
+`index.html` to `404.html`.
+
+## Previous version
+
+The first version of this site (plain HTML, Tailwind CSS and daisyUI, no JavaScript) is in the
+git history on `main`, commit `ebc8e5f`.

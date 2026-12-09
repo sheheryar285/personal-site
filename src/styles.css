@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Night over the Karakoram */
+  --color-ink: #0b0f17;
+  --color-ink-2: #10151f;
+  --color-ink-3: #161c28;
+  --color-line: #232b3a;
+  --color-line-2: #2f3949;
+  /* Text */
+  --color-fog: #e9ecf2;
+  --color-mist: #a8b1c2;
+  --color-dim: #7f889a;
+  /* Accents: Hunza apricot and glacier ice */
+  --color-apricot: #e8a25e;
+  --color-apricot-deep: #d9803a;
+  --color-glacier: #8ec5e8;
+  --color-moss: #6ccb8f;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-fog);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-apricot) 40%, transparent);
+    color: var(--color-fog);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-apricot);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* Film grain, very faint, so flat areas don't look digital */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) { .wrap { padding-inline: 2rem; } }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-dim);
+  }
+
+  .glass {
+    background: color-mix(in oklab, var(--color-ink-2) 72%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid color-mix(in oklab, var(--color-line-2) 70%, transparent);
+  }
+
+  /* Card with a soft spotlight that follows the pointer (--x/--y set in JS) */
+  .spot {
+    position: relative;
+    isolation: isolate;
+    background: var(--color-ink-2);
+    border: 1px solid var(--color-line);
+    transition: border-color 0.4s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
+  }
+  .spot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s;
+    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%),
+        color-mix(in oklab, var(--accent, var(--color-apricot)) 14%, transparent), transparent 60%);
+  }
+  .spot:hover::before, .spot:focus-within::before { opacity: 1; }
+  .spot:hover { border-color: color-mix(in oklab, var(--accent, var(--color-apricot)) 45%, var(--color-line)); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 3rem;
+    padding-inline: 1.35rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: transform 0.35s var(--ease-out-expo), background 0.3s, border-color 0.3s, color 0.3s;
+    will-change: transform;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: var(--color-apricot);
+    color: #1a1006;
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-apricot) 0%, transparent);
+  }
+  .btn-primary:hover {
+    background: #f0b073;
+    box-shadow: 0 10px 40px -10px color-mix(in oklab, var(--color-apricot) 70%, transparent);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-line-2);
+    color: var(--color-fog);
+  }
+  .btn-ghost:hover { border-color: var(--color-mist); background: color-mix(in oklab, var(--color-fog) 5%, transparent); }
+  .btn .arrow { transition: transform 0.35s var(--ease-out-expo); }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    font-size: 0.8rem;
+    color: var(--color-mist);
+    white-space: nowrap;
+    transition: border-color 0.25s, color 0.25s, background 0.25s;
+  }
+  button.chip:hover { border-color: var(--color-line-2); color: var(--color-fog); }
+  .chip[aria-pressed="true"] {
+    background: var(--color-fog);
+    color: var(--color-ink);
+    border-color: var(--color-fog);
+  }
+
+  .link-u {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.4s var(--ease-out-expo);
+  }
+  .link-u:hover { background-size: 100% 1px; }
+
+  input[type="range"].range {
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--color-line-2);
+  }
+  input[type="range"].range::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--color-fog);
+    border: 3px solid var(--color-ink);
+    box-shadow: 0 0 0 1px var(--color-mist);
+    cursor: grab;
+  }
+  input[type="range"].range::-moz-range-thumb {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--color-fog); border: 3px solid var(--color-ink);
+  }
+}
+
+@keyframes dash { to { stroke-dashoffset: -24; } }
+.flow-dash { stroke-dasharray: 4 8; animation: dash 1.2s linear infinite; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
